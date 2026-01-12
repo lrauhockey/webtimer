@@ -1,0 +1,251 @@
+:root {
+    --bg-setup: #1a1a1a;
+    --text-setup: #ffffff;
+    --accent: #3b82f6;
+    --bg-work: #22c55e;
+    --text-work: #000000;
+    --bg-rest: #fef08a; /* Light yellow */
+    --text-rest: #000000;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-setup);
+    color: var(--text-setup);
+    height: 100vh;
+    overflow: hidden; /* Prevent scrolling in fullscreen */
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Setup Screen Styling */
+#setup-screen {
+    padding: 2rem;
+    overflow-y: auto;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#setup-screen h1 {
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.control-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+#num-sets {
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    width: 100px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+}
+
+.table-container {
+    width: 100%;
+    margin-bottom: 2rem;
+    background: #2a2a2a;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.grid-header {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 1fr;
+    font-weight: bold;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #444;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    align-items: center;
+}
+
+.input-row div {
+    text-align: center;
+}
+
+.input-row input {
+    width: 100%;
+    padding: 0.8rem;
+    background: #333;
+    border: 1px solid #444;
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.input-row input:focus {
+    outline: 2px solid var(--accent);
+    background: #444;
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.primary-btn {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.1);
+    transform: scale(1.05);
+}
+
+.history-note {
+    margin-top: 1rem;
+    opacity: 0.6;
+}
+
+/* Timer Screen Styling */
+#timer-background {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+/* Modes */
+.mode-work {
+    background-color: var(--bg-work);
+    color: var(--text-work);
+}
+
+.mode-rest {
+    background-color: var(--bg-rest);
+    color: var(--text-rest);
+}
+
+.timer-content {
+    text-align: center;
+    z-index: 10;
+}
+
+.status-text {
+    font-size: 5vw; /* Responsive font size */
+    font-weight: 900;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.large-time {
+    font-size: 25vw; /* Huge text */
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.meta-text {
+    font-size: 3vw;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+/* Controls Overlay */
+.controls-overlay {
+    position: absolute;
+    bottom: 5vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+}
+
+.control-btn {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    width: 100%;
+    max-width: 400px;
+}
+
+#paused-controls {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#paused-controls .control-btn {
+    width: auto;
+    flex: 1;
+}
+
+.success { background-color: #10b981; }
+.warning { background-color: #f59e0b; }
+.danger { background-color: #ef4444; }
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .large-time {
+        font-size: 28vw;
+    }
+    .status-text {
+        font-size: 8vw;
+    }
+    .meta-text {
+        font-size: 5vw;
+    }
+    .grid-header, .input-row {
+        gap: 0.2rem;
+    }
+    #num-sets {
+        width: 80px;
+    }
+}
